@@ -124,10 +124,12 @@ PBE = [
 WEUQ = QUOFEM + [
     'brails',                      # CFD Workflow With BRAILS event/tool
     'geopandas>=1.0',              # advancedCFDWithBRAILS + wind CFD events
+    'mapbox-earcut>=1.0.2',        # advancedCFDWithBRAILS: trimesh.creation.extrude_polygon
+                                   # needs a triangulation engine.
     'mpi4py',                      # top-level import in createEVENT/experimentalWindPressures
     'numpy-stl',                   # IsolatedBuildingCFD, SurroundedBuildingCFD
     'pyproj',                      # advancedCFDWithBRAILS
-    'trimesh',                     # advancedCFDWithBRAILS
+    'trimesh>=4.0, <6.0',          # advancedCFDWithBRAILS
 ]
 
 # ---------------------------------------------------------------------------
@@ -180,7 +182,7 @@ R2D = QUOFEM + [
 
 setup(
     name='nheri_simcenter',
-    version='0.9.49',
+    version='0.9.50',
     url='http://nheri-simcenter.github.io/nheri_simcenter/',
     license='BSD License',
     author='Adam Zsarnóczay',
