@@ -141,7 +141,9 @@ HYDROUQ = QUOFEM + [
     'meshio',                      # GeoClawOpenFOAM
     'pyevtk',                      # TaichiEvent (VTK export)
     'taichi',                      # Celeris, TaichiEvent (JIT kernels)
-    'welib',                       # StochasticWave
+    'welib<4.2.1',                 # StochasticWave. welib is published as a source
+                                   # archive only, and the setup.py of 4.2.1 reads a
+                                   # requirements.txt that the archive does not hold.
 ]
 
 # ---------------------------------------------------------------------------
