@@ -5,7 +5,7 @@ on:
   push:
   pull_request:
   release:
-    types: [created]
+    types: [published]
 
 jobs:
   install:
@@ -46,7 +46,7 @@ jobs:
 
   deploy_to_pypi:
     name: Deploy to PyPI
-    if: github.event_name == 'release' && github.event.action == 'created'
+    if: github.event_name == 'release' && github.event.action == 'published'
     needs: install
     runs-on: ubuntu-latest
     permissions:
