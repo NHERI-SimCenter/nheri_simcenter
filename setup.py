@@ -61,8 +61,10 @@ CORE = [
 # hierarchy (EE-UQ, PBE, WE-UQ, HydroUQ inherit quoFEM's FEM/UQ stack).
 # ---------------------------------------------------------------------------
 QUOFEM = [
-    'GPy>=1.15.0',                 # GP surrogates. Needs numpy 2. The README says which
-                                   # platforms have wheels.
+    'GPy>=1.15.0, <1.16',          # GP surrogates. Needs numpy 2. The README says which
+                                   # platforms have wheels. 1.16.0rc2 needs scipy 1.17,
+                                   # which [r2d] cannot install beside pelicun, so the cap
+                                   # holds the apps on one GPy.
     'emukit',                      # multi-fidelity GP in performFEM/surrogateGP
     'openseespy',                  # OpenSees-Simulation FEA backend
     'paramz>=0.10.0',              # directly imported by performUQ/SimCenterUQ/surrogateBuild.py.
