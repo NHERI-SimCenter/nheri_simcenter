@@ -48,7 +48,7 @@ unresolvable. The `[all]` extra will be introduced in a future update.
 
 ## Python version
 
-`nheri_simcenter` supports Python **3.10, 3.11, and 3.12**. Use a
+`nheri_simcenter` supports Python **3.11 and 3.12**. Use a
 clean virtual environment to avoid resolver conflicts with other packages.
 
 

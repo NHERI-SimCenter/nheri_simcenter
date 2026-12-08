@@ -196,7 +196,7 @@ setup(
     include_package_data=True,
     platforms='any',
 
-    python_requires='>=3.10, <3.13',
+    python_requires='>=3.11, <3.13',
 
     install_requires=CORE,
 
@@ -224,7 +224,6 @@ setup(
         'Operating System :: Microsoft :: Windows',
         'Operating System :: MacOS :: MacOS X',
         'Operating System :: Unix',
-        'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
         'Topic :: Scientific/Engineering',
