@@ -40,8 +40,9 @@ long_description = read('README.md')
 # Core: strictly the packages used by EVERY desktop app.
 # ---------------------------------------------------------------------------
 CORE = [
-    'numpy>=1.26, <3.0',
-    'scipy>=1.12',                 # upper bound inherited from pelicun (<1.16) in [pbe]/[r2d]
+    'numpy>=2.0, <3.0',            # GPy and atc138 need numpy 2, and every app's extra holds one of them
+    'scipy>=1.13',                 # the first scipy that runs on numpy 2; upper bound inherited
+                                   # from pelicun (<1.16) in [pbe]/[r2d]
     'pandas>=2.2.3, <3.0',         # rewet further caps at <=2.2.3 in [r2d]
     'shapely>=2.0',                # imported directly by Workflow/whale/main.py
     'matplotlib>=3.9, <4.0',
