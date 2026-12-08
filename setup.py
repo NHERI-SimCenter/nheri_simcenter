@@ -16,6 +16,10 @@ Users who want to run multiple apps can combine extras:
 
     pip install nheri_simcenter[eeuq,weuq]
 
+or install the dependencies of every app:
+
+    pip install "nheri_simcenter[all]"
+
 """
 
 import io
@@ -210,6 +214,7 @@ setup(
         'weuq': WEUQ,
         'hydrouq': HYDROUQ,
         'r2d': R2D,
+        'all': sorted(set(QUOFEM + EEUQ + PBE + WEUQ + HYDROUQ + R2D)),
         # Dev/test
         'testing': ['pytest'],
     },

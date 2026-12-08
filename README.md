@@ -41,10 +41,11 @@ extras:
 pip install nheri_simcenter[eeuq,weuq]
 ```
 
-### Why no `[all]` extra?
+To install the dependencies of every app in one environment:
 
-A single environment that covers every SimCenter app is currently
-unresolvable. The `[all]` extra will be introduced in a future update.
+```bash
+pip install "nheri_simcenter[all]"
+```
 
 ## Python version
 
