@@ -40,6 +40,12 @@ jobs:
       - name: Verify nheri_simcenter import
         run: python -c "import nheri_simcenter; print('nheri_simcenter', nheri_simcenter.__version__, 'installed successfully')"
 
+      # pip check passes on an environment whose GPy cannot be imported with
+      # the numpy and paramz that were installed beside it.
+      - name: Verify the GP stack imports
+        if: matrix.extra != 'pbe'
+        run: python -c "import GPy, paramz, emukit.multi_fidelity; print('GPy', GPy.__version__)"
+
       - name: Show installed packages
         if: always()
         run: pip list
