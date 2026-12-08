@@ -51,6 +51,21 @@ unresolvable. The `[all]` extra will be introduced in a future update.
 `nheri_simcenter` supports Python **3.11 and 3.12**. Use a
 clean virtual environment to avoid resolver conflicts with other packages.
 
+## Compiled dependencies
+
+The extras for quoFEM, EE-UQ, WE-UQ, HydroUQ and R2DTool install
+[GPy](https://github.com/SheffieldML/GPy). GPy publishes pre-built wheels
+for Linux, for Windows on x64, and for Macs with Apple silicon on macOS 26
+or newer. On any other Mac, pip builds GPy from source, which needs a C
+compiler. Install the Xcode Command Line Tools first:
+
+```bash
+xcode-select --install
+```
+
+On macOS 14 and older, the extras for WE-UQ and R2DTool also hold
+packages that have no pre-built wheel there (opencv-python, rasterio).
+
 
 ## What this package does NOT install
 

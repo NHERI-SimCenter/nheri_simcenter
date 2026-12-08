@@ -56,10 +56,12 @@ CORE = [
 # hierarchy (EE-UQ, PBE, WE-UQ, HydroUQ inherit quoFEM's FEM/UQ stack).
 # ---------------------------------------------------------------------------
 QUOFEM = [
-    'GPy~=1.13.2',                 # hard-pinned: only release compatible with scipy<=1.12 and numpy<2; migration needed
+    'GPy>=1.15.0',                 # GP surrogates. Needs numpy 2. The README says which
+                                   # platforms have wheels.
     'emukit',                      # multi-fidelity GP in performFEM/surrogateGP
     'openseespy',                  # OpenSees-Simulation FEA backend
-    'paramz',                      # directly imported by performUQ/SimCenterUQ/surrogateBuild.py
+    'paramz>=0.10.0',              # directly imported by performUQ/SimCenterUQ/surrogateBuild.py.
+                                   # GPy accepts 0.9.6, which cannot be imported with numpy 2.
     'pydantic>=2.4, <3.0',
     'typing_extensions',
 ]
@@ -184,7 +186,7 @@ R2D = QUOFEM + [
 
 setup(
     name='nheri_simcenter',
-    version='0.9.50',
+    version='0.9.51',
     url='http://nheri-simcenter.github.io/nheri_simcenter/',
     license='BSD License',
     author='Adam Zsarnóczay',
