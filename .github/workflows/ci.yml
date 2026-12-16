@@ -33,7 +33,7 @@ jobs:
         run: python -m pip install --upgrade pip
 
       - name: Install nheri_simcenter[${{ matrix.extra }}]
-        run: pip install ".[${{ matrix.extra }}]"
+        run: pip install --no-compile ".[${{ matrix.extra }}]"
 
       - name: Verify installed environment is consistent
         run: pip check
