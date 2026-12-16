@@ -70,6 +70,9 @@ QUOFEM = [
     'paramz>=0.10.0',              # directly imported by performUQ/SimCenterUQ/surrogateBuild.py.
                                    # GPy accepts 0.9.6, which cannot be imported with numpy 2.
     'pydantic>=2.4, <3.0',
+    'tables>=3.10.1, <4.0',        # pandas loads it for pd.HDFStore and to_hdf, which the
+                                   # PLoM surrogate uses. 3.10.1 is the first release whose
+                                   # metadata accepts numpy 2.
     'typing_extensions',
 ]
 
@@ -193,7 +196,7 @@ R2D = QUOFEM + [
 
 setup(
     name='nheri_simcenter',
-    version='0.9.51',
+    version='0.9.52',
     url='http://nheri-simcenter.github.io/nheri_simcenter/',
     license='BSD License',
     author='Adam Zsarnóczay',
