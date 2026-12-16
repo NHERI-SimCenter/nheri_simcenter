@@ -46,6 +46,14 @@ jobs:
         if: matrix.extra != 'pbe'
         run: python -c "import GPy, paramz, emukit.multi_fidelity; print('GPy', GPy.__version__)"
 
+      # pandas loads PyTables only when an HDF5 store is opened, so neither
+      # pip check nor an import of pandas shows a PyTables that cannot load.
+      # h5py, where the extra holds it, is imported first: it brings an HDF5
+      # library of its own, and the backend loads it before it opens a store.
+      - name: Verify the HDF5 store of pandas
+        if: matrix.extra != 'pbe'
+        run: python -c "import importlib.util as u; h = u.find_spec('h5py') and __import__('h5py'); import pandas as pd; pd.DataFrame(dict(a=[1.0, 2.0])).to_hdf('check.h5', key='d'); print('h5py first', bool(h), 'rows read back', len(pd.read_hdf('check.h5', 'd')))"
+
       - name: Show installed packages
         if: always()
         run: pip list
